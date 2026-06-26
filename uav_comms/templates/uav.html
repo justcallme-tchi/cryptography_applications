@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAV — Alpha-7 · Drone Node</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+
+<style>
+  body { font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; }
+  code, .font-mono, pre { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+  /* Status dots */
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 9999px;
+    background: #cbd5e1; flex-shrink: 0;
+    transition: background-color 0.4s, box-shadow 0.4s;
+  }
+  .status-dot.active { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.15); }
+  .status-dot.warn   { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.15); }
+
+  /* Handshake step states */
+  .step-btn { transition: all 0.2s; }
+  .step-btn.done {
+    background: #f0fdf4 !important; border-color: #86efac !important;
+    color: #15803d !important; cursor: default;
+  }
+
+  /* Transmission log entries */
+  .log-entry { border-bottom: 1px solid #f1f5f9; }
+  .log-entry:last-child { border-bottom: none; }
+  @keyframes slideIn { from { opacity:0; transform: translateY(3px); } to { opacity:1; transform: translateY(0); } }
+  .log-entry { animation: slideIn 0.2s ease; }
+
+  /* Crypto trace panel */
+  .trace-line { display: flex; gap: 10px; padding: 3px 0; line-height: 1.6; }
+  .tl-key { color: #94a3b8; min-width: 140px; flex-shrink: 0; font-size: 11px; }
+  .tl-val { color: #334155; word-break: break-all; font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+  .tl-val.hex  { color: #2563eb; font-size: 10px; }
+  .tl-val.ok   { color: #15803d; font-weight: 600; }
+  .tl-val.warn { color: #b45309; }
+
+  /* Feistel table */
+  .feistel-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .feistel-table th {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    padding: 6px 10px; color: #64748b; font-weight: 600;
+    text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .feistel-table td {
+    border: 1px solid #f1f5f9; padding: 5px 10px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    word-break: break-all; color: #475569;
+  }
+  .feistel-table tr:nth-child(even) td { background: #fafafa; }
+  .feistel-table td:first-child { color: #2563eb; font-weight: 600; text-align: center; }
+  .feistel-table td:nth-child(2) { color: #0f172a; }
+  .feistel-table td:nth-child(3) { color: #6366f1; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FIXED HEADER BAR
+════════════════════════════════════════════════════════════════════ -->
+<header class="fixed top-0 left-0 right-0 h-14 bg-slate-900 border-b border-slate-700 z-50 flex items-center gap-4 px-5 select-none">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 flex-shrink-0">
+    <div class="w-8 h-8 rounded bg-emerald-600 flex items-center justify-center">
+      <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+      </svg>
+    </div>
+    <div class="leading-none">
+      <div class="text-white text-sm font-bold tracking-wider">UAV</div>
+      <div class="text-slate-400 text-[10px] tracking-wide mt-0.5">Drone Alpha-7</div>
+    </div>
+  </div>
+
+  <div class="h-5 w-px bg-slate-700 mx-1 flex-shrink-0"></div>
+  <span class="text-slate-400 text-xs font-mono flex-shrink-0">UNIT ID: <span class="text-slate-200 font-semibold">UAV-A7-2025</span></span>
+  <span class="text-slate-600 text-xs hidden sm:block flex-shrink-0">|</span>
+  <span class="text-slate-400 text-xs hidden sm:block flex-shrink-0">FREQ: 433 MHz</span>
+
+  <div class="flex-1"></div>
+
+  <!-- Live status text -->
+  <span class="text-xs font-medium font-mono" id="header-status-text" style="color:#f59e0b;">HANDSHAKE REQUIS</span>
+
+  <!-- Indicator dots -->
+  <div class="flex items-center gap-3 ml-3">
+    <div class="flex items-center gap-1.5">
+      <div class="status-dot" id="dot-ecdh"></div>
+      <span class="text-[10px] text-slate-500 hidden lg:block">ECDH</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <div class="status-dot" id="dot-aes"></div>
+      <span class="text-[10px] text-slate-500 hidden lg:block">AES</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <div class="status-dot" id="dot-link"></div>
+      <span class="text-[10px] text-slate-500 hidden lg:block">LINK</span>
+    </div>
+  </div>
+
+  <div class="h-5 w-px bg-slate-700 mx-2 flex-shrink-0"></div>
+  <div class="font-mono text-xs text-slate-300 w-20 text-right flex-shrink-0" id="sys-clock">--:--:--</div>
+</header>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     LEFT SIDEBAR
+════════════════════════════════════════════════════════════════════ -->
+<aside class="fixed top-14 left-0 bottom-0 w-60 bg-white border-r border-slate-200 z-40 flex flex-col overflow-y-auto">
+
+  <!-- UAV node identity -->
+  <div class="px-4 py-4 border-b border-slate-100">
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">Nœud UAV</div>
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center flex-shrink-0">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-sm font-semibold text-slate-800">Alpha-7</div>
+        <div class="text-[10px] text-slate-400 font-mono mt-0.5">UAV-A7-2025</div>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-1.5 mt-3">
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">ECDH</span>
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">AES-256-GCM</span>
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ed25519</span>
+    </div>
+  </div>
+
+  <!-- Session indicators -->
+  <div class="px-4 py-3 border-b border-slate-100">
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">État Canal</div>
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-slate-500">ECDH Key Exchange</span>
+        <div class="status-dot" id="side-dot-ecdh"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-slate-500">AES Session Key</span>
+        <div class="status-dot" id="side-dot-aes"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-slate-500">Secure Link</span>
+        <div class="status-dot" id="side-dot-link"></div>
+      </div>
+    </div>
+    <div class="mt-3 pt-3 border-t border-slate-100">
+      <div class="text-[10px] font-mono text-slate-400">Messages transmis</div>
+      <div class="text-lg font-bold text-slate-800 mt-0.5" id="side-tx-count">0</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 px-2 py-3">
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Modules</div>
+
+    <a href="#section-handshake" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-800 font-semibold bg-emerald-50 border-r-2 border-emerald-600 mb-0.5">
+      <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+      </svg>
+      Canal Sécurisé (ECDH)
+    </a>
+
+    <a href="#section-transmission" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 mb-0.5 transition-colors">
+      <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+      </svg>
+      Transmission UAV → GCS
+    </a>
+
+    <a href="#section-feistel" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition-colors mb-0.5">
+      <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+      </svg>
+      Démo Réseau Feistel
+    </a>
+
+    <div class="my-3 border-t border-slate-100 mx-3"></div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Autres Modules</div>
+
+    <a href="/gcs" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 mb-0.5 transition-colors">
+      <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+      </svg>
+      Ground Control Station
+    </a>
+
+    <a href="/" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition-colors">
+      <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+      </svg>
+      Système de Vote
+    </a>
+  </nav>
+
+  <div class="px-4 py-3 border-t border-slate-100">
+    <div class="text-[10px] text-slate-400 leading-relaxed font-mono">
+      <div>SocketIO v4.7 · Flask</div>
+      <div class="mt-0.5">ESST · CitadelESST</div>
+    </div>
+  </div>
+</aside>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     MAIN WORKSPACE
+════════════════════════════════════════════════════════════════════ -->
+<main class="ml-60 mt-14 min-h-screen bg-slate-50">
+
+  <!-- Workspace title strip -->
+  <div class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
+    <div>
+      <h1 class="text-sm font-semibold text-slate-800">UAV Alpha-7 — Nœud Sécurisé</h1>
+      <p class="text-[11px] text-slate-400 mt-0.5 font-mono">ECDH Curve25519 · AES-256-GCM · HMAC-SHA256 · Ed25519</p>
+    </div>
+    <span id="workspace-status-badge"
+      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+      Handshake Requis
+    </span>
+  </div>
+
+  <div class="p-6 space-y-5">
+
+
+    <!-- ═══════════════════════════════════════════════════
+         PANEL 1 — ÉTABLISSEMENT CANAL SÉCURISÉ (ECDH)
+    ═══════════════════════════════════════════════════ -->
+    <div id="section-handshake" class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+          <h2 class="text-sm font-semibold text-slate-800">Établissement du Canal Sécurisé</h2>
+        </div>
+        <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">ECDH + Ed25519</span>
+      </div>
+      <div class="p-4">
+
+        <!-- Two-step handshake buttons -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button id="btn-init" onclick="initHandshake()"
+            class="step-btn border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold rounded px-4 py-2.5 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+            </svg>
+            ① Générer Clés
+          </button>
+          <button id="btn-exchange" onclick="doExchange()" disabled
+            class="step-btn border border-slate-200 bg-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 hover:text-emerald-700 text-sm font-semibold rounded px-4 py-2.5 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+            </svg>
+            ② Échange ECDH
+          </button>
+        </div>
+
+        <!-- Handshake crypto trace output -->
+        <div id="hs-trace" style="display:none" class="border border-slate-200 rounded overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex items-center gap-2">
+            <svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Trace Cryptographique Handshake</span>
+          </div>
+          <div id="hs-trace-inner" class="px-3 py-3 max-h-52 overflow-y-auto bg-slate-50/50">
+            <!-- Populated by initHandshake() and doExchange() -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         PANEL 2 — TRANSMISSION SÉCURISÉE UAV → GCS
+    ═══════════════════════════════════════════════════ -->
+    <div id="section-transmission" class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+          <h2 class="text-sm font-semibold text-slate-800">Transmission Sécurisée UAV → GCS</h2>
+        </div>
+        <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">AES-256-GCM</span>
+      </div>
+      <div class="p-4">
+
+        <!-- Message input -->
+        <div class="flex gap-2 mb-3">
+          <input type="text" id="msg-input"
+            class="flex-1 border border-slate-300 rounded px-3 py-2 text-sm font-mono text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition disabled:bg-slate-50 disabled:text-slate-400"
+            placeholder="Message (ex: POSITION: LAT 36.7 LON 3.05 ALT 150m)" disabled>
+          <button id="btn-send" onclick="sendMessage()" disabled
+            class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-semibold rounded px-4 py-2 transition flex items-center gap-2 flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+            Envoyer
+          </button>
+        </div>
+
+        <!-- Quick mission data presets -->
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="text-[10px] text-slate-400 font-medium self-center mr-1">Presets:</span>
+          <button class="preset-btn" onclick="preset('POSITION: LAT 36.7253 LON 3.0580 ALT 150m SPEED 45kmh')">GPS DATA</button>
+          <button class="preset-btn" onclick="preset('BATTERY: 78% FUEL OK SYSTEMS NOMINAL')">STATUS</button>
+          <button class="preset-btn" onclick="preset('ALERT: OBSTACLE DETECTED REROUTING TO WAYPOINT B7')">ALERT</button>
+          <button class="preset-btn" onclick="preset('MISSION UPDATE: SECTOR ALPHA CLEAR RTB AUTHORIZED')">MISSION</button>
+        </div>
+
+        <!-- TX + RX combined log -->
+        <div class="border border-slate-200 rounded overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Journal de Transmission</span>
+            <div class="flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-[10px] text-slate-400">UAV→GCS</span>
+              <span class="ml-2 inline-block w-2 h-2 rounded-full bg-blue-400"></span>
+              <span class="text-[10px] text-slate-400">GCS→UAV</span>
+            </div>
+          </div>
+          <div id="uav-log" class="h-60 overflow-y-auto divide-y divide-slate-100 font-mono bg-white">
+            <div class="px-3 py-4 text-[11px] text-slate-400 text-center select-none">
+              — EN ATTENTE DU HANDSHAKE —
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         PANEL 3 — DÉMONSTRATION RÉSEAU DE FEISTEL
+    ═══════════════════════════════════════════════════ -->
+    <div id="section-feistel" class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-violet-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+          <h2 class="text-sm font-semibold text-slate-800">Démonstration Réseau de Feistel</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">4 Rounds · Pédagogique</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Académique</span>
+        </div>
+      </div>
+      <div class="p-4">
+
+        <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+          Visualisation des 4 rounds du réseau de Feistel appliqués aux 16 premiers octets du message.
+          <span class="font-medium text-slate-600">Note :</span> La production utilise AES-256-GCM (matériellement accéléré et plus performant).
+        </p>
+
+        <!-- Feistel table (hidden until first message sent) -->
+        <div id="feistel-area" style="display:none" class="border border-slate-200 rounded overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="feistel-table" id="feistel-table">
+              <thead>
+                <tr>
+                  <th style="width:60px;">Round</th>
+                  <th>Partie Gauche (L)</th>
+                  <th>Partie Droite (R)</th>
+                  <th>Sous-clé K<sub>i</sub></th>
+                </tr>
+              </thead>
+              <tbody id="feistel-body">
+                <!-- Populated by sendMessage() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Placeholder shown before first message -->
+        <div id="feistel-empty" class="bg-slate-50 border border-dashed border-slate-300 rounded px-4 py-6 text-center">
+          <svg class="w-6 h-6 text-slate-300 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+          <p class="text-xs text-slate-400">Envoyez un message pour voir la visualisation Feistel.</p>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div><!-- /p-6 -->
+</main>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     APPLICATION SCRIPTS
+     All original SocketIO and API logic preserved intact.
+════════════════════════════════════════════════════════════════════ -->
+<script>
+const socket = io();
+socket.emit('join', { role: 'uav' });
+
+let sessionReady = false;
+let lastPacket   = null;
+let txCount = 0;
+
+// ─── Clock ────────────────────────────────────────────────────────────────────
+function updateClock() {
+  const el = document.getElementById('sys-clock');
+  if (el) el.textContent = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ─── Preset fills ─────────────────────────────────────────────────────────────
+function preset(msg) { document.getElementById('msg-input').value = msg; }
+
+// Shared style class for preset buttons (defined in <style>)
+document.querySelectorAll('.preset-btn').forEach(b => {
+  b.className = 'preset-btn';
+});
+
+// ─── Append to transmission log ───────────────────────────────────────────────
+function log(html) {
+  const el = document.getElementById('uav-log');
+  // Remove the "waiting for handshake" placeholder
+  const placeholder = el.querySelector('[class*="text-center"]');
+  if (placeholder && el.children.length === 1) el.innerHTML = '';
+  el.insertAdjacentHTML('beforeend', html);
+  el.scrollTop = el.scrollHeight;
+}
+
+// ─── Append a line to handshake trace ─────────────────────────────────────────
+function traceAppend(key, val, cls = '') {
+  const inner = document.getElementById('hs-trace-inner');
+  const trace = document.getElementById('hs-trace');
+  if (!inner) return;
+  trace.style.display = 'block';
+  inner.insertAdjacentHTML('beforeend',
+    `<div class="trace-line"><span class="tl-key">${key}</span><span class="tl-val ${cls}">${val}</span></div>`);
+}
+
+function traceClear() {
+  const inner = document.getElementById('hs-trace-inner');
+  if (inner) { inner.innerHTML = ''; }
+  document.getElementById('hs-trace').style.display = 'none';
+}
+
+// ─── Activate status dots ─────────────────────────────────────────────────────
+function activateDot(ids) {
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('active'); });
+}
+
+// ─── Update workspace badge when session active ───────────────────────────────
+function setSessionActive() {
+  const badge = document.getElementById('workspace-status-badge');
+  if (badge) {
+    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-50 text-green-700 border border-green-200';
+    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Liaison Sécurisée Active';
+  }
+  const hdr = document.getElementById('header-status-text');
+  if (hdr) { hdr.textContent = 'LIAISON SÉCURISÉE ACTIVE'; hdr.style.color = '#22c55e'; }
+}
+
+// ─── STEP 1: Init ECDH + Ed25519 key pair ─────────────────────────────────────
+async function initHandshake() {
+  traceClear();
+  const res  = await fetch('/api/handshake/init', { method: 'POST' });
+  const data = await res.json();
+
+  if (data.success) {
+    traceAppend('Étape 1', 'Génération des clés ECDH (Curve25519) et Ed25519', 'ok');
+    traceAppend('UAV ECDH PUB', data.uav.ecdh_public_key,  'hex');
+    traceAppend('UAV SIGN PUB', data.uav.sign_public_key,  'hex');
+    traceAppend('GCS ECDH PUB', data.gcs.ecdh_public_key,  'hex');
+    traceAppend('Statut',       data.step, 'ok');
+
+    activateDot(['dot-ecdh','side-dot-ecdh']);
+
+    const btnInit     = document.getElementById('btn-init');
+    const btnExchange = document.getElementById('btn-exchange');
+    btnInit.classList.add('done');
+    btnInit.textContent = '✓ Clés Générées';
+    btnExchange.disabled = false;
+  }
+}
+
+// ─── STEP 2: Compute shared secret + derive session key ───────────────────────
+async function doExchange() {
+  const res  = await fetch('/api/handshake/exchange', { method: 'POST' });
+  const data = await res.json();
+
+  if (data.success) {
+    traceAppend('', '───────────────────────────────────────', 'warn');
+    traceAppend('Étape 2',      'Échange ECDH — Calcul du secret partagé', 'ok');
+    traceAppend('Secret partagé', data.shared_secret, 'hex');
+    traceAppend('Dérivation',   data.derivation, 'warn');
+    traceAppend('Clé session',  data.session_key, 'hex');
+    traceAppend('Taille clé',   data.key_size, 'ok');
+    traceAppend('Statut',       '✓ CANAL SÉCURISÉ ÉTABLI', 'ok');
+
+    activateDot(['dot-aes','dot-link','side-dot-aes','side-dot-link']);
+    setSessionActive();
+
+    document.getElementById('btn-exchange').classList.add('done');
+    document.getElementById('btn-exchange').textContent = '✓ Canal Établi';
+
+    document.getElementById('msg-input').disabled = false;
+    document.getElementById('btn-send').disabled  = false;
+
+    // Clear log placeholder
+    const logEl = document.getElementById('uav-log');
+    logEl.innerHTML = '';
+    sessionReady = true;
+
+    const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+    log(`
+      <div class="px-3 py-2.5 log-entry">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-slate-400 text-[11px] font-mono">${ts}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SYSTEM</span>
+        </div>
+        <div class="text-emerald-700 text-[11px] font-semibold">✓ Canal sécurisé établi. Prêt à transmettre.</div>
+      </div>`);
+  }
+}
+
+// ─── Send message UAV → GCS ────────────────────────────────────────────────────
+async function sendMessage() {
+  const msg = document.getElementById('msg-input').value.trim();
+  if (!msg) return;
+
+  const res  = await fetch('/api/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: msg, sender: 'UAV' })
+  });
+  const data = await res.json();
+
+  if (data.success) {
+    lastPacket = data.wire_packet;
+    lastPacket.sender = 'UAV';
+
+    txCount++;
+    document.getElementById('side-tx-count').textContent = txCount;
+
+    const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+    log(`
+      <div class="px-3 py-2.5 log-entry">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-slate-400 text-[11px] font-mono">${ts}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">UAV→GCS MSG#${data.counter}</span>
+        </div>
+        <div class="text-slate-700 text-[11px] mb-1">CLAIR : <span class="font-semibold">${data.plaintext}</span></div>
+        <div class="text-blue-500 text-[10px] break-all mb-1.5">CHIFFRÉ : ${data.ciphertext_gcm.substring(0,64)}…</div>
+        <div class="flex gap-3">
+          <span class="text-[10px] font-semibold text-green-600">✓ Ed25519 SIGNÉ</span>
+          <span class="text-[10px] font-semibold text-green-600">✓ AES-256-GCM</span>
+          <span class="text-[10px] font-semibold text-green-600">✓ HMAC-SHA256</span>
+        </div>
+      </div>`);
+
+    // ─── Feistel table ──────────────────────────────────────────────────
+    const ft = data.feistel_demo;
+    document.getElementById('feistel-empty').style.display = 'none';
+    document.getElementById('feistel-area').style.display  = 'block';
+    document.getElementById('feistel-body').innerHTML = ft.rounds.map(r => `
+      <tr>
+        <td>R${r.round}</td>
+        <td>${r.L}</td>
+        <td>${r.R}</td>
+        <td style="color:#94a3b8">${r.subkey}</td>
+      </tr>`).join('');
+
+    document.getElementById('msg-input').value = '';
+  }
+}
+
+// ─── Receive from GCS via SocketIO ────────────────────────────────────────────
+socket.on('new_message', function(data) {
+  if (data.sender === 'GCS' && sessionReady) {
+    const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+    log(`
+      <div class="px-3 py-2.5 log-entry">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-slate-400 text-[11px] font-mono">${ts}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">GCS→UAV MSG#${data.counter}</span>
+        </div>
+        <div class="text-slate-500 text-[11px] break-all mb-0.5">REÇU CHIFFRÉ : ${data.ciphertext_gcm.substring(0,48)}…</div>
+        <div class="text-slate-700 text-[11px] font-semibold mb-1">DÉCHIFFRÉ : ${data.plaintext}</div>
+        <div class="flex gap-3">
+          <span class="text-[10px] font-semibold text-green-600">✓ SIGNATURE OK</span>
+          <span class="text-[10px] font-semibold text-green-600">✓ INTÉGRITÉ OK</span>
+        </div>
+      </div>`);
+  }
+});
+</script>
+
+<!-- Shared preset-btn styles (re-apply after DOM ready) -->
+<style>
+  .preset-btn {
+    border: 1px solid #e2e8f0; border-radius: 4px;
+    padding: 3px 10px; font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+    color: #475569; background: white; cursor: pointer; transition: all 0.15s;
+  }
+  .preset-btn:hover { background: #f8fafc; border-color: #94a3b8; color: #1e293b; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
