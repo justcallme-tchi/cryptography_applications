@@ -32,7 +32,7 @@ BALLOTS = {}
 VOTE_COUNTS = {}
 
 # Candidats disponibles
-CANDIDATES = ["Candidat Alpha", "Candidat Beta", "Candidat Gamma"]                                 
+CANDIDATES = ["Candidate Alpha", "Candidate Beta", "Candidate Gamma"]                                 
 
 # ─── Fonctions cryptographiques ──────────────────────────────────────────────
 

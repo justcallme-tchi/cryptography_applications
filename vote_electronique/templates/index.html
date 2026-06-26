@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SVES — Système de Vote Électronique Sécurisé</title>
+<title>SVES — Secure Electronic Voting System</title>
 
 <!-- IBM Plex Sans (UI) + IBM Plex Mono (crypto data) -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
     </div>
     <div class="leading-none">
       <div class="text-white text-sm font-bold tracking-wider">SVES</div>
-      <div class="text-slate-400 text-[10px] tracking-wide mt-0.5">Système de Vote Électronique Sécurisé</div>
+      <div class="text-slate-400 text-[10px] tracking-wide mt-0.5">Secure Electronic Voting System</div>
     </div>
   </div>
 
@@ -72,7 +72,7 @@
 
   <!-- Classification label -->
   <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-white uppercase tracking-wider flex-shrink-0">
-    Usage Académique
+    Academic Use
   </span>
 
   <div class="flex-1"></div>
@@ -80,15 +80,15 @@
   <!-- Live system KPIs -->
   <div class="hidden sm:flex items-center gap-5 text-[11px] font-mono">
     <div class="flex items-center gap-1.5">
-      <span class="text-slate-500">Enregistrés:</span>
+      <span class="text-slate-500">Registered:</span>
       <span class="text-slate-100 font-semibold" id="stat-registered">0</span>
     </div>
     <div class="flex items-center gap-1.5">
-      <span class="text-slate-500">Votés:</span>
+      <span class="text-slate-500">Voted:</span>
       <span class="text-green-400 font-semibold" id="stat-voted">0</span>
     </div>
     <div class="flex items-center gap-1.5">
-      <span class="text-slate-500">En attente:</span>
+      <span class="text-slate-500">Pending:</span>
       <span class="text-amber-400 font-semibold" id="stat-pending">0</span>
     </div>
   </div>
@@ -107,11 +107,11 @@
 
   <!-- Active module identity -->
   <div class="px-4 py-4 border-b border-slate-100">
-    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Module Actif</div>
-    <div class="text-sm font-semibold text-slate-800">Vote Électronique</div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Active Module</div>
+    <div class="text-sm font-semibold text-slate-800">Electronic Voting</div>
     <div class="flex items-center gap-1.5 mt-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>
-      <span class="text-[10px] text-slate-400 font-mono">HMAC-SHA256 · Anonymat garanti</span>
+      <span class="text-[10px] text-slate-400 font-mono">HMAC-SHA256 · Anonymity guaranteed</span>
     </div>
   </div>
 
@@ -123,32 +123,32 @@
       <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
       </svg>
-      Enregistrement
+      Registration
     </a>
 
     <a href="#section-vote" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
       </svg>
-      Soumettre Vote
+      Submit Vote
     </a>
 
     <a href="#section-verify" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
-      Vérification
+      Verification
     </a>
 
     <a href="#section-results" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
       </svg>
-      Résultats Publics
+      Public Results
     </a>
 
     <div class="my-3 border-t border-slate-100 mx-3"></div>
-    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Autres Modules</div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Other Modules</div>
 
     <a href="/gcs" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -169,8 +169,8 @@
   <div class="px-4 py-3 border-t border-slate-100">
     <div class="text-[10px] text-slate-400 leading-relaxed">
       <div class="font-mono">Hassani Chaima</div>
-      <div class="mt-0.5">Démo Académique M1 SSI</div>
-      <div class="mt-1 text-[9px] text-slate-300 font-mono">cryptographie</div>
+      <div class="mt-0.5">Academic Demo M1 SSI</div>
+      <div class="mt-1 text-[9px] text-slate-300 font-mono">cryptography</div>
     </div>
   </div>
 </aside>
@@ -184,12 +184,12 @@
   <!-- Workspace title strip -->
   <div class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
     <div>
-      <h1 class="text-sm font-semibold text-slate-800">Tableau de Bord — Vote Électronique</h1>
-      <p class="text-[11px] text-slate-400 mt-0.5 font-mono">HMAC-SHA256 · Anonymat cryptographique · Bulletin non retraçable</p>
+      <h1 class="text-sm font-semibold text-slate-800">Tableau de Bord — Electronic Voting</h1>
+      <p class="text-[11px] text-slate-400 mt-0.5 font-mono">HMAC-SHA256 · Cryptographic anonymity · Non-traceable ballot</p>
     </div>
     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-50 text-green-700 border border-green-200">
       <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-      Système Opérationnel
+      System Operational
     </span>
   </div>
 
@@ -206,7 +206,7 @@
         </div>
         <div>
           <div class="text-2xl font-bold text-slate-900" id="kpi-registered">0</div>
-          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Électeurs Enregistrés</div>
+          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Registered Voters</div>
         </div>
       </div>
 
@@ -218,7 +218,7 @@
         </div>
         <div>
           <div class="text-2xl font-bold text-slate-900" id="kpi-voted">0</div>
-          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Votes Soumis</div>
+          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Votes Cast</div>
         </div>
       </div>
 
@@ -230,7 +230,7 @@
         </div>
         <div>
           <div class="text-2xl font-bold text-slate-900" id="kpi-pending">0</div>
-          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">En Attente</div>
+          <div class="text-[11px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Pending</div>
         </div>
       </div>
     </div>
@@ -246,14 +246,14 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center select-none">1</span>
-            <h2 class="text-sm font-semibold text-slate-800">Enregistrement Électeur</h2>
+            <h2 class="text-sm font-semibold text-slate-800">Voter Registration</h2>
           </div>
           <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">HMAC-SHA256</span>
         </div>
         <div class="p-4">
 
           <div class="mb-3">
-            <label for="voter-id" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Identifiant Électeur</label>
+            <label for="voter-id" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Voter ID</label>
             <input type="text" id="voter-id"
               class="w-full border border-slate-300 rounded px-3 py-2 text-sm font-mono text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition"
               placeholder="ex: VOTER_001" autocomplete="off">
@@ -264,7 +264,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
             </svg>
-            Générer Token Anonyme
+            Generate Anonymous Token
           </button>
 
           <div id="reg-alert" class="mt-3 text-sm rounded border px-3 py-2.5 font-medium leading-normal" style="display:none"></div>
@@ -275,10 +275,10 @@
               <svg class="w-3.5 h-3.5 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
               </svg>
-              <span class="text-[11px] font-semibold text-blue-700 uppercase tracking-wider">Token Anonyme Généré</span>
+              <span class="text-[11px] font-semibold text-blue-700 uppercase tracking-wider">Anonymous Token Generated</span>
             </div>
             <code class="text-[11px] font-mono text-blue-800 break-all leading-5 block" id="token-value"></code>
-            <p class="text-[10px] text-blue-500 mt-2">Conservez ce token — requis pour voter et vérifier votre bulletin.</p>
+            <p class="text-[10px] text-blue-500 mt-2">Keep this token — required to vote and verify your ballot.</p>
           </div>
 
           <!-- Cryptographic trace panel (key-value table) -->
@@ -287,28 +287,28 @@
               <svg class="w-3 h-3 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
               </svg>
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Trace Cryptographique</span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Cryptographic Trace</span>
             </div>
             <div class="divide-y divide-slate-100">
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Entrée</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Input</span>
                 <code class="text-[11px] font-mono text-slate-700 break-all" id="tr-input"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Algorithme</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Algorithm</span>
                 <code class="text-[11px] font-mono text-slate-700">HMAC-SHA256(SERVER_KEY, voter_id)</code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Token généré</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Generated token</span>
                 <code class="text-[11px] font-mono text-blue-600 break-all" id="tr-token"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Longueur</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Length</span>
                 <code class="text-[11px] font-mono text-slate-700">64 hex chars · 256 bits</code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Réversible</span>
-                <code class="text-[11px] font-mono text-red-600 font-semibold">NON — impossible sans clé serveur</code>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Reversible</span>
+                <code class="text-[11px] font-mono text-red-600 font-semibold">NO — impossible without server key</code>
               </div>
             </div>
           </div>
@@ -324,22 +324,22 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded bg-green-600 text-white text-[10px] font-bold flex items-center justify-center select-none">2</span>
-            <h2 class="text-sm font-semibold text-slate-800">Soumettre Mon Vote</h2>
+            <h2 class="text-sm font-semibold text-slate-800">Submit My Vote</h2>
           </div>
-          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Anonymat garanti</span>
+          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Anonymity guaranteed</span>
         </div>
         <div class="p-4">
 
           <div class="mb-3">
-            <label for="vote-token" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Token Anonyme</label>
+            <label for="vote-token" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Anonymous Token</label>
             <input type="text" id="vote-token"
               class="w-full border border-slate-300 rounded px-3 py-2 text-sm font-mono text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition"
-              placeholder="Collez votre token ici" autocomplete="off">
+              placeholder="Paste your token here" autocomplete="off">
           </div>
 
           <!-- Candidates list -->
           <div class="mb-3">
-            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-2">Sélectionner un Candidat</label>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-2">Select a Candidate</label>
 
             <!-- ================================================================
                  FLASK TEMPLATE: Replace the static buttons below with:
@@ -355,9 +355,9 @@
             ================================================================ -->
             <div id="candidates-grid" class="space-y-1.5">
               <!-- Static placeholders — remove in Flask deployment -->
-              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidat Alpha')">Candidat Alpha</button>
-              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidat Beta')">Candidat Beta</button>
-              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidat Gamma')">Candidat Gamma</button>
+              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidate Alpha')">Candidate Alpha</button>
+              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidate Beta')">Candidate Beta</button>
+              <button class="candidate-btn w-full text-left border border-slate-200 rounded px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-all" onclick="selectCandidate(this, 'Candidate Gamma')">Candidate Gamma</button>
             </div>
           </div>
 
@@ -368,7 +368,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
             </svg>
-            Soumettre Mon Vote
+            Submit My Vote
           </button>
 
           <div id="vote-alert" class="mt-3 text-sm rounded border px-3 py-2.5 font-medium leading-normal" style="display:none"></div>
@@ -379,20 +379,20 @@
               <svg class="w-3 h-3 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z M9 12h6"/>
               </svg>
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Ce qui est stocké en base</span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">What is stored in the database</span>
             </div>
             <div class="divide-y divide-slate-100">
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Bulletin (token)</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Ballot (token)</span>
                 <code class="text-[11px] font-mono text-blue-600 break-all" id="vt-token"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Candidat</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Candidate</span>
                 <code class="text-[11px] font-mono text-slate-700" id="vt-candidate"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">voter_id stocké</span>
-                <code class="text-[11px] font-mono text-red-600 font-semibold">NON — anonymat garanti</code>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">voter_id stored</span>
+                <code class="text-[11px] font-mono text-red-600 font-semibold">NO — anonymity guaranteed</code>
               </div>
             </div>
           </div>
@@ -408,17 +408,17 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center select-none">3</span>
-            <h2 class="text-sm font-semibold text-slate-800">Vérifier Mon Vote</h2>
+            <h2 class="text-sm font-semibold text-slate-800">Verify My Vote</h2>
           </div>
-          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Lookup par token</span>
+          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Token lookup</span>
         </div>
         <div class="p-4">
 
           <div class="mb-3">
-            <label for="verify-token" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Token Anonyme</label>
+            <label for="verify-token" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Anonymous Token</label>
             <input type="text" id="verify-token"
               class="w-full border border-slate-300 rounded px-3 py-2 text-sm font-mono text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition"
-              placeholder="Entrez votre token ici" autocomplete="off">
+              placeholder="Enter your token here" autocomplete="off">
           </div>
 
           <button onclick="verifyVote()"
@@ -426,7 +426,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            Vérifier Mon Vote
+            Verify My Vote
           </button>
 
           <div id="verify-alert" class="mt-3 text-sm rounded border px-3 py-2.5 font-medium leading-normal" style="display:none"></div>
@@ -437,19 +437,19 @@
               <svg class="w-3 h-3 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Résultat Vérification</span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Verification Result</span>
             </div>
             <div class="divide-y divide-slate-100">
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Token (tronqué)</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Token (truncated)</span>
                 <code class="text-[11px] font-mono text-blue-600 break-all" id="ve-token"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Statut</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Status</span>
                 <code class="text-[11px] font-mono font-semibold" id="ve-status"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Vote pour</span>
+                <span class="text-[11px] text-slate-400 w-28 flex-shrink-0 font-medium">Voted for</span>
                 <code class="text-[11px] font-mono text-slate-700" id="ve-candidate"></code>
               </div>
             </div>
@@ -466,9 +466,9 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/60">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded bg-slate-600 text-white text-[10px] font-bold flex items-center justify-center select-none">4</span>
-            <h2 class="text-sm font-semibold text-slate-800">Résultats Publics</h2>
+            <h2 class="text-sm font-semibold text-slate-800">Public Results</h2>
           </div>
-          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Lecture seule</span>
+          <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Read-only</span>
         </div>
         <div class="p-4">
 
@@ -477,7 +477,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
-            Charger les Résultats
+            Load Results
           </button>
 
           <!-- Results area (hidden until loaded) -->
@@ -492,7 +492,7 @@
                 <svg class="w-3 h-3 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
                 </svg>
-                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Votes Anonymisés Comptabilisés</span>
+                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Anonymized Votes Recorded</span>
               </div>
               <div id="voters-list" class="max-h-52 overflow-y-auto divide-y divide-slate-100 font-mono">
                 <!-- Populated by loadResults() -->
@@ -520,7 +520,7 @@ let selectedCandidate = '';
 // ─── Live clock ──────────────────────────────────────────────────────────────
 function updateClock() {
   const el = document.getElementById('sys-clock');
-  if (el) el.textContent = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+  if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
 }
 setInterval(updateClock, 1000);
 updateClock();
@@ -563,7 +563,7 @@ async function updateStats() {
 // ─── 1. Register voter → get anonymous token ─────────────────────────────────
 async function registerVoter() {
   const voterId = document.getElementById('voter-id').value.trim();
-  if (!voterId) return showAlert('reg-alert', 'Identifiant électeur requis.', 'error');
+  if (!voterId) return showAlert('reg-alert', 'Voter ID required.', 'error');
 
   const res  = await fetch('/api/register', {
     method: 'POST',
@@ -599,8 +599,8 @@ function selectCandidate(btn, name) {
 async function submitVote() {
   const token     = document.getElementById('vote-token').value.trim();
   const candidate = selectedCandidate;
-  if (!token)     return showAlert('vote-alert', 'Token anonyme requis.', 'error');
-  if (!candidate) return showAlert('vote-alert', 'Veuillez sélectionner un candidat.', 'error');
+  if (!token)     return showAlert('vote-alert', 'Anonymous token required.', 'error');
+  if (!candidate) return showAlert('vote-alert', 'Please select a candidate.', 'error');
 
   const res  = await fetch('/api/vote', {
     method: 'POST',
@@ -624,7 +624,7 @@ async function submitVote() {
 // ─── 4. Verify vote ──────────────────────────────────────────────────────────
 async function verifyVote() {
   const token = document.getElementById('verify-token').value.trim();
-  if (!token) return showAlert('verify-alert', 'Token anonyme requis.', 'error');
+  if (!token) return showAlert('verify-alert', 'Anonymous token required.', 'error');
 
   const res  = await fetch('/api/verify', {
     method: 'POST',
@@ -636,7 +636,7 @@ async function verifyVote() {
   if (data.success) {
     document.getElementById('ve-token').textContent = token.substring(0, 16) + '…' + token.slice(-8);
     const statusEl = document.getElementById('ve-status');
-    statusEl.textContent = data.voted ? 'VOTE COMPTABILISÉ ✓' : 'PAS ENCORE VOTÉ';
+    statusEl.textContent = data.voted ? 'VOTE RECORDED ✓' : 'NOT YET VOTED';
     statusEl.style.color = data.voted ? '#15803d' : '#b45309';
     document.getElementById('ve-candidate').textContent = data.candidate || '—';
     showTrace('verify-trace');
