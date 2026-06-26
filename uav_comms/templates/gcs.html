@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -80,7 +80,7 @@
   <div class="flex-1"></div>
 
   <!-- Live system status text -->
-  <span class="text-xs font-medium font-mono" id="header-status-text" style="color:#f59e0b;">EN ATTENTE CONNEXION UAV</span>
+  <span class="text-xs font-medium font-mono" id="header-status-text" style="color:#f59e0b;">AWAITING UAV CONNECTION</span>
 
   <!-- Status dots in header -->
   <div class="flex items-center gap-3 ml-3">
@@ -110,7 +110,7 @@
 
   <!-- GCS node identity card -->
   <div class="px-4 py-4 border-b border-slate-100">
-    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">Nœud GCS</div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">GCS Node</div>
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0">
         <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -132,7 +132,7 @@
 
   <!-- Session state summary -->
   <div class="px-4 py-3 border-b border-slate-100">
-    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">État Session</div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">Session State</div>
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-xs text-slate-500">Session Keys</span>
@@ -148,7 +148,7 @@
       </div>
     </div>
     <div class="mt-3 pt-3 border-t border-slate-100">
-      <div class="text-[10px] font-mono text-slate-400">Messages reçus</div>
+      <div class="text-[10px] font-mono text-slate-400">Messages received</div>
       <div class="text-lg font-bold text-slate-800 mt-0.5" id="side-msg-count">0</div>
     </div>
   </div>
@@ -161,14 +161,14 @@
       <svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
       </svg>
-      Statut Cryptographique
+      Cryptographic Status
     </a>
 
     <a href="#section-rx" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
       </svg>
-      Messages Reçus (RX)
+      Received Messages (RX)
     </a>
 
     <a href="#section-tx" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition-colors mb-0.5">
@@ -179,13 +179,13 @@
     </a>
 
     <div class="my-3 border-t border-slate-100 mx-3"></div>
-    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Autres Modules</div>
+    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Other Modules</div>
 
     <a href="/" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 mb-0.5 transition-colors">
       <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
       </svg>
-      Système de Vote
+      Voting System
     </a>
 
     <a href="/uav" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition-colors">
@@ -219,7 +219,7 @@
     <span id="workspace-status-badge"
       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
       <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-      En Attente UAV
+      Awaiting UAV
     </span>
   </div>
 
@@ -235,7 +235,7 @@
           <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
           </svg>
-          <h2 class="text-sm font-semibold text-slate-800">Statut Cryptographique Session</h2>
+          <h2 class="text-sm font-semibold text-slate-800">Cryptographic Status Session</h2>
         </div>
         <div class="flex items-center gap-2">
           <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">ECDH + AES-256-GCM</span>
@@ -244,14 +244,14 @@
             <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
-            Vérifier Statut
+            Check Status
           </button>
         </div>
       </div>
       <div class="p-4">
         <!-- Status display (populated by checkStatus()) -->
         <div id="status-display" class="text-xs font-mono text-slate-400 bg-slate-50 border border-slate-200 rounded px-3 py-3 leading-relaxed">
-          Cliquez "Vérifier Statut" pour inspecter la session depuis le panneau UAV.
+          Cliquez "Check Status" pour inspecter la session depuis le panneau UAV.
         </div>
 
         <!-- Session KPIs (shown once handshake_done) -->
@@ -261,12 +261,12 @@
             <div class="text-xl font-bold text-slate-800" id="kpi-tx-count">0</div>
           </div>
           <div class="border border-green-200 bg-green-50 rounded-lg px-3 py-3 text-center">
-            <div class="text-xs text-green-600 mb-1 font-medium">Clé Session AES-256</div>
-            <div class="text-sm font-bold text-green-700">CHARGÉE</div>
+            <div class="text-xs text-green-600 mb-1 font-medium">AES-256 Session Key</div>
+            <div class="text-sm font-bold text-green-700">LOADED</div>
           </div>
           <div class="border border-blue-200 bg-blue-50 rounded-lg px-3 py-3 text-center">
-            <div class="text-xs text-blue-500 mb-1 font-medium">Canal</div>
-            <div class="text-sm font-bold text-blue-700">SÉCURISÉ</div>
+            <div class="text-xs text-blue-500 mb-1 font-medium">Channel</div>
+            <div class="text-sm font-bold text-blue-700">SECURED</div>
           </div>
         </div>
       </div>
@@ -282,7 +282,7 @@
           <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
           </svg>
-          <h2 class="text-sm font-semibold text-slate-800">Messages Reçus — Déchiffrement Temps Réel</h2>
+          <h2 class="text-sm font-semibold text-slate-800">Received Messages — Real-Time Decryption</h2>
         </div>
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -293,7 +293,7 @@
       <!-- Message stream feed -->
       <div id="msg-stream" class="h-52 overflow-y-auto bg-slate-50 border-b border-slate-200 divide-y divide-slate-100">
         <div class="flex items-center justify-center h-full text-[11px] text-slate-400 font-mono select-none">
-          — EN ATTENTE DE TRANSMISSION UAV —
+          — AWAITING UAV TRANSMISSION —
         </div>
       </div>
 
@@ -304,18 +304,18 @@
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>
             </svg>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Analyse du Dernier Paquet Reçu</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Last Received Packet Analysis</span>
           </div>
 
           <!-- Key-value crypto fields -->
           <div class="border border-slate-200 rounded overflow-hidden mb-3">
             <div class="divide-y divide-slate-100">
               <div class="flex items-start gap-3 px-3 py-2 bg-slate-50">
-                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">Données chiffrées</span>
+                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">Encrypted data</span>
                 <code class="text-[11px] font-mono text-amber-600 break-all leading-5" id="dp-cipher"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">Nonce AES-GCM (96 bits)</span>
+                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">AES-GCM Nonce (96-bit)</span>
                 <code class="text-[11px] font-mono text-slate-600 break-all leading-5" id="dp-nonce"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2 bg-slate-50">
@@ -323,7 +323,7 @@
                 <code class="text-[11px] font-mono text-slate-600 break-all leading-5" id="dp-hmac"></code>
               </div>
               <div class="flex items-start gap-3 px-3 py-2">
-                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">Texte en clair ✓</span>
+                <span class="text-[11px] text-slate-400 w-36 flex-shrink-0 font-medium">Plaintext ✓</span>
                 <code class="text-[11px] font-mono text-green-700 font-semibold break-all leading-5" id="dp-plain"></code>
               </div>
             </div>
@@ -363,7 +363,7 @@
           </svg>
           <h2 class="text-sm font-semibold text-slate-800">Transmission GCS → UAV</h2>
         </div>
-        <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">Chiffré AES-256-GCM · Signé Ed25519</span>
+        <span class="text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded px-2 py-0.5">AES-256-GCM Encrypted · Ed25519 Signed</span>
       </div>
       <div class="p-4">
 
@@ -378,7 +378,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
             </svg>
-            Envoyer
+            Send
           </button>
         </div>
 
@@ -394,10 +394,10 @@
         <!-- TX transmission log -->
         <div class="border border-slate-200 rounded overflow-hidden">
           <div class="bg-slate-50 border-b border-slate-200 px-3 py-2">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Journal de Transmission GCS</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">GCS Transmission Log</span>
           </div>
           <div id="gcs-log" class="h-44 overflow-y-auto divide-y divide-slate-100 bg-white font-mono">
-            <div class="px-3 py-2.5 text-[11px] text-slate-400 select-none">— Journal des transmissions GCS —</div>
+            <div class="px-3 py-2.5 text-[11px] text-slate-400 select-none">— GCS transmission log —</div>
           </div>
         </div>
 
@@ -424,7 +424,7 @@ let rxCount = 0;
 // ─── Clock ────────────────────────────────────────────────────────────────────
 function updateClock() {
   const el = document.getElementById('sys-clock');
-  if (el) el.textContent = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+  if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
 }
 setInterval(updateClock, 1000);
 updateClock();
@@ -465,11 +465,11 @@ function setSessionActive() {
   const badge = document.getElementById('workspace-status-badge');
   if (badge) {
     badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-50 text-green-700 border border-green-200';
-    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Liaison Sécurisée Active';
+    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Secure Link Active';
   }
   const headerStatus = document.getElementById('header-status-text');
   if (headerStatus) {
-    headerStatus.textContent = 'LIAISON SÉCURISÉE ACTIVE';
+    headerStatus.textContent = 'SECURE LINK ACTIVE';
     headerStatus.style.color = '#22c55e';
   }
 }
@@ -489,10 +489,10 @@ async function checkStatus() {
         SESSION ACTIVE
       </div>
       <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-[11px]">
-        <span class="text-slate-400">Messages transmis</span>
+        <span class="text-slate-400">Messages sent</span>
         <span class="text-slate-700 font-semibold">${data.messages_sent}</span>
-        <span class="text-slate-400">Clé de session AES-256</span>
-        <span class="text-green-600 font-semibold">CHARGÉE ✓</span>
+        <span class="text-slate-400">AES-256 session key</span>
+        <span class="text-green-600 font-semibold">LOADED ✓</span>
       </div>`;
 
     activateAllDots();
@@ -513,7 +513,7 @@ async function checkStatus() {
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.96-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
         </svg>
-        <span class="text-[11px] font-medium">Handshake non effectué. Démarrez depuis le panneau UAV.</span>
+        <span class="text-[11px] font-medium">Handshake not completed. Start from the UAV panel.</span>
       </div>`;
   }
 }
@@ -531,18 +531,18 @@ async function sendReply() {
   const data = await res.json();
 
   if (data.success) {
-    const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+    const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
     gcsLog(`
       <div class="px-3 py-2.5 text-[11px] stream-entry">
         <div class="flex items-center gap-2 mb-1">
           <span class="text-slate-400 font-mono">${ts}</span>
           <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">GCS→UAV MSG#${data.counter}</span>
         </div>
-        <div class="text-slate-700 mb-1">CLAIR : <span class="font-semibold">${data.plaintext}</span></div>
-        <div class="text-slate-400 text-[10px] break-all mb-1.5">CHIFFRÉ : ${data.ciphertext_gcm.substring(0,56)}…</div>
+        <div class="text-slate-700 mb-1">PLAIN: <span class="font-semibold">${data.plaintext}</span></div>
+        <div class="text-slate-400 text-[10px] break-all mb-1.5">ENCRYPTED: ${data.ciphertext_gcm.substring(0,56)}…</div>
         <div class="flex gap-2">
-          <span class="text-[10px] font-semibold text-green-600">✓ SIGNÉ</span>
-          <span class="text-[10px] font-semibold text-green-600">✓ CHIFFRÉ</span>
+          <span class="text-[10px] font-semibold text-green-600">✓ SIGNED</span>
+          <span class="text-[10px] font-semibold text-green-600">✓ ENCRYPTED</span>
           <span class="text-[10px] font-semibold text-green-600">✓ HMAC</span>
         </div>
       </div>`);
@@ -557,7 +557,7 @@ socket.on('new_message', async function(data) {
   rxCount++;
   document.getElementById('side-msg-count').textContent = rxCount;
 
-  const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+  const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
   streamLog(`
     <div class="px-3 py-2.5 stream-entry">
       <div class="flex items-center gap-2 mb-1">
@@ -580,7 +580,7 @@ socket.on('new_message', async function(data) {
   document.getElementById('dp-cipher').textContent = data.ciphertext_gcm.substring(0,96) + '…';
   document.getElementById('dp-nonce').textContent  = data.nonce;
   document.getElementById('dp-hmac').textContent   = data.hmac ? data.hmac.substring(0,64) : '—';
-  document.getElementById('dp-plain').textContent  = dec.success ? dec.decrypted : '⚠ DÉCHIFFREMENT ÉCHOUÉ';
+  document.getElementById('dp-plain').textContent  = dec.success ? dec.decrypted : '⚠ DECRYPTION FAILED';
   if (!dec.success) document.getElementById('dp-plain').style.color = '#dc2626';
 
   // Security check cards
@@ -588,7 +588,7 @@ socket.on('new_message', async function(data) {
     const el  = document.getElementById(id);
     el.classList.remove('ok','fail');
     el.classList.add(ok ? 'ok' : 'fail');
-    el.querySelector('.check-status').textContent = ok ? 'VALIDE ✓' : 'ÉCHEC ✗';
+    el.querySelector('.check-status').textContent = ok ? 'VALID ✓' : 'FAIL ✗';
     el.querySelector('.check-status').style.color = ok ? '#15803d' : '#dc2626';
   }
 
